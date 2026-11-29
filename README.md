@@ -27,11 +27,11 @@ Projects outside GitHub.
 ## Recently shipped
 
 <!-- recent:start -->
-- **[whois](https://github.com/rmoriz/whois/commit/54077f476fa52befa31edf2e5ec7c5dec10c2062)** — debian: add fish completions (2026-11-29)
+- **[microwave-development](https://github.com/rmoriz/microwave-development/releases/tag/v0.7.2)** — v0.7.2 (2026-11-29)
+- **[whois](https://github.com/rmoriz/whois/releases/tag/v0.1.0)** — v0.1.0 (2026-11-29)
+- **[microwave-development](https://github.com/rmoriz/microwave-development/releases/tag/v0.7.1)** — v0.7.1 (2026-11-29)
 - **[bird-mcp](https://github.com/rmoriz/bird-mcp/commit/468d78390f3e47b69ac1be4e8cdb6bb23bd73372)** — Reword the sponsor note (2026-11-27)
 - **[git-time](https://github.com/rmoriz/git-time/releases/tag/v0.3.1)** — v0.3.1 (2026-11-25)
-- **[vagrant-registry](https://github.com/rmoriz/vagrant-registry/commit/0c092ca1ed363d9891e68961ddae44a65162566f)** — cache catalogs at the edge, not in the browser (2026-11-24)
-- **[git-time](https://github.com/rmoriz/git-time/releases/tag/v0.3.0)** — v0.3.0 (2026-11-23)
 <!-- recent:end -->
 
 ## Stack
