@@ -41,8 +41,6 @@
 ```markdown
 ### Rust and Ruby, infrastructure, SRE
 
-Verifiable git timestamps, ACME challenges that survive a restart, Chef infra in Rust, a mail milter that asks several models at once. Small tools, self-hosted, no vendor in the middle.
-
 **Contract work:** scoped projects on Rust, Ruby, ACME/PKI, Chef/Cinc migrations, SRE and hardened self-hosted setups → [roland@moriz.de](mailto:roland@moriz.de)
 
 ## Now
@@ -65,9 +63,6 @@ Verifiable git timestamps, ACME challenges that survive a restart, Chef infra in
 
 Rust · Ruby · Chef/Cinc · ACME/PKI · Postfix · Linux · DNS · self-hosted everything
 
-## Elsewhere
-
-GitHub [@rmoriz](https://github.com/rmoriz) · [roland@moriz.de](mailto:roland@moriz.de)
 ```
 
 - [ ] **Step 2: Check size and markers**

@@ -1,7 +1,5 @@
 ### Rust and Ruby, infrastructure, SRE
 
-Verifiable git timestamps, ACME challenges that survive a restart, Chef Infra in Rust, a package mirror that verifies every download against its published hash. Small tools, self-hosted, no vendor in the middle.
-
 **Contract work:** scoped projects on Rust, Ruby, ACME/PKI, Chef/Cinc migrations, SRE and hardened self-hosted setups → [roland@moriz.de](mailto:roland@moriz.de)
 
 ## Now
