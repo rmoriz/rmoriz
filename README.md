@@ -25,11 +25,11 @@ Projects outside GitHub.
 ## Recently shipped
 
 <!-- recent:start -->
+- **[whois](https://github.com/rmoriz/whois/releases/tag/v0.3.0)** — v0.3.0 (2026-11-30)
+- **[whois](https://github.com/rmoriz/whois/releases/tag/v0.2.0)** — v0.2.0 (2026-11-30)
+- **[bird-mcp](https://github.com/rmoriz/bird-mcp/commit/f916426f4a5b915348117612eea93ae74d0fbe1b)** — Pass provider API keys into the lab only when they are set (2026-11-29)
 - **[microwave-development](https://github.com/rmoriz/microwave-development/releases/tag/v0.7.2)** — v0.7.2 (2026-11-29)
-- **[whois](https://github.com/rmoriz/whois/releases/tag/v0.1.0)** — v0.1.0 (2026-11-29)
 - **[microwave-development](https://github.com/rmoriz/microwave-development/releases/tag/v0.7.1)** — v0.7.1 (2026-11-29)
-- **[bird-mcp](https://github.com/rmoriz/bird-mcp/commit/468d78390f3e47b69ac1be4e8cdb6bb23bd73372)** — Reword the sponsor note (2026-11-27)
-- **[git-time](https://github.com/rmoriz/git-time/releases/tag/v0.3.1)** — v0.3.1 (2026-11-25)
 <!-- recent:end -->
 
 ## Stack
