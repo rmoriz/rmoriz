@@ -17,7 +17,7 @@
 
 Projects outside GitHub.
 
-- **[radumschau.de](https://radumschau.de/)** — an automated podcast
+- **[radumschau.de](https://radumschau.de/)** — an automated podcast ([how it works](https://github.com/rmoriz/radumschau/blob/main/README_EN.md))
 - **[@lisa_radieschen](https://social.entrypoint.sh/@lisa_radieschen)** — automated journalism on bicycle politics in Munich
 - **[@radverkehr_muenchen](https://social.entrypoint.sh/@radverkehr_muenchen)** — a feed of reported infrastructure issues in Munich
 - **[@schachnachrichten](https://social.entrypoint.sh/@schachnachrichten)** — a German chess news aggregator
