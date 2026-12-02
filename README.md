@@ -2,6 +2,8 @@
 
 **Contract work:** agentic engineering — MCP servers, tool interfaces, autonomous pipelines — and the infrastructure underneath: Rust, Ruby, ACME/PKI, Chef/Cinc migrations, SRE → [roland@moriz.de](mailto:roland@moriz.de)
 
+**30 years programming:** Amazon · Yahoo · Allianz · SAP · PSPDFKit
+
 The projects below are built that way: behavioral specs and tests first, agents writing the implementation, review staying with me.
 
 ## Now
