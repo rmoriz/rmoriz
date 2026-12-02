@@ -1,8 +1,8 @@
 ### Agentic engineering, Rust and Ruby, infrastructure, SRE
 
-**Contract work:** agentic engineering — MCP servers, tool interfaces, autonomous pipelines — and the infrastructure underneath: Rust, Ruby, ACME/PKI, Chef/Cinc migrations, SRE → [roland@moriz.de](mailto:roland@moriz.de)
+**Contract work:** agentic engineering — MCP servers, tool interfaces, autonomous pipelines — and the infrastructure underneath: Rust, Ruby, ACME/PKI, Chef/Cinc migrations, SRE/DevOps/Container/k8s/IP-networking → [roland@moriz.de](mailto:roland@moriz.de)
 
-**30 years programming:** Amazon · Yahoo · Allianz · SAP · PSPDFKit
+**30 years programming:** employee at Amazon; contract work at Yahoo, Allianz, SAP and PSPDFKit
 
 The projects below are built that way: behavioral specs and tests first, agents writing the implementation, review staying with me.
 
