@@ -1,6 +1,8 @@
-### Rust and Ruby, infrastructure, SRE
+### Agentic engineering, Rust and Ruby, infrastructure, SRE
 
-**Contract work:** scoped projects on Rust, Ruby, ACME/PKI, Chef/Cinc migrations, SRE and hardened self-hosted setups → [roland@moriz.de](mailto:roland@moriz.de)
+**Contract work:** agentic engineering — MCP servers, tool interfaces, autonomous pipelines — and the infrastructure underneath: Rust, Ruby, ACME/PKI, Chef/Cinc migrations, SRE → [roland@moriz.de](mailto:roland@moriz.de)
+
+The projects below are built that way: behavioral specs and tests first, agents writing the implementation, review staying with me.
 
 ## Now
 
