@@ -29,11 +29,11 @@ Projects outside GitHub.
 ## Recently shipped
 
 <!-- recent:start -->
+- **[microwave-development](https://github.com/rmoriz/microwave-development/releases/tag/v0.9.0)** — v0.9.0 (2026-12-06)
 - **[vagrant-registry](https://github.com/rmoriz/vagrant-registry/commit/9c4f2477b70084ef755ca20493b260af4b4ec717)** — burn down the BeautifulRust clippy warnings (2026-12-05)
 - **[microwave-development](https://github.com/rmoriz/microwave-development/releases/tag/v0.8.0)** — v0.8.0 (2026-12-04)
 - **[whois](https://github.com/rmoriz/whois/releases/tag/v0.3.0)** — v0.3.0 (2026-11-30)
 - **[whois](https://github.com/rmoriz/whois/releases/tag/v0.2.0)** — v0.2.0 (2026-11-30)
-- **[bird-mcp](https://github.com/rmoriz/bird-mcp/commit/f916426f4a5b915348117612eea93ae74d0fbe1b)** — Pass provider API keys into the lab only when they are set (2026-11-29)
 <!-- recent:end -->
 
 ## Stack
