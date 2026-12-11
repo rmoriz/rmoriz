@@ -17,6 +17,11 @@ The projects below are built that way: behavioral specs and tests first, agents 
 - **[vagrant-registry](https://github.com/rmoriz/vagrant-registry)** — read-only Vagrant box registry; one handler serves catalog JSON both as a Cloudflare Worker and as a container
 - **[netbird-embed-rs](https://github.com/rmoriz/netbird-embed-rs)** — a WireGuard mesh node embedded into a Rust application through Go c-shared FFI
 
+## Podcasting
+
+- **[PODML](https://github.com/podml-spec/PODML)** — an XML vocabulary describing a whole audio programme: voices, spoken text, timing, mixing and delivery; the document is data, not code
+- **[talkmaster](https://github.com/rmoriz/talkmaster)** — a Rust renderer that turns a PODML episode into speech, chapters, ad positions and encoded audio files
+
 ## External projects
 
 Projects outside GitHub.
