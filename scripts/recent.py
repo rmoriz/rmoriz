@@ -11,7 +11,14 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-REPOS = ("whois", "git-time", "microwave-development", "vagrant-registry", "bird-mcp")
+REPOS = (
+    "whois",
+    "git-time",
+    "microwave-development",
+    "vagrant-registry",
+    "bird-mcp",
+    "talkmaster",
+)
 FEED = "https://github.com/rmoriz/{repo}/releases.atom"
 COMMITS = "https://github.com/rmoriz/{repo}/commits/main.atom"
 MAX_AGE = timedelta(days=120)
