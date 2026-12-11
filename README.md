@@ -34,11 +34,11 @@ Projects outside GitHub.
 ## Recently shipped
 
 <!-- recent:start -->
+- **[talkmaster](https://github.com/rmoriz/talkmaster/commit/1d15fed53bb621ee3e7d69accfc52967c8790544)** — Render looping beds with a crossfaded seam (2026-12-10)
 - **[whois](https://github.com/rmoriz/whois/releases/tag/v0.3.1)** — v0.3.1 (2026-12-07)
 - **[microwave-development](https://github.com/rmoriz/microwave-development/releases/tag/v0.9.0)** — v0.9.0 (2026-12-06)
 - **[vagrant-registry](https://github.com/rmoriz/vagrant-registry/commit/9c4f2477b70084ef755ca20493b260af4b4ec717)** — burn down the BeautifulRust clippy warnings (2026-12-05)
 - **[microwave-development](https://github.com/rmoriz/microwave-development/releases/tag/v0.8.0)** — v0.8.0 (2026-12-04)
-- **[whois](https://github.com/rmoriz/whois/releases/tag/v0.3.0)** — v0.3.0 (2026-11-30)
 <!-- recent:end -->
 
 ## Stack
