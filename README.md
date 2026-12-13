@@ -34,7 +34,7 @@ Projects outside GitHub.
 ## Recently shipped
 
 <!-- recent:start -->
-- **[talkmaster](https://github.com/rmoriz/talkmaster/commit/157f4fcfa7087aaf6df35701726c7531a0463fcf)** — Publish the latest release from a draft state (2026-12-13)
+- **[talkmaster](https://github.com/rmoriz/talkmaster/commit/a1d0e8f6ec4970b1d19089eed48d65e60f81097e)** — Update the workflow actions to their current majors (2026-12-13)
 - **[whois](https://github.com/rmoriz/whois/releases/tag/v0.3.1)** — v0.3.1 (2026-12-07)
 - **[microwave-development](https://github.com/rmoriz/microwave-development/releases/tag/v0.9.0)** — v0.9.0 (2026-12-06)
 - **[vagrant-registry](https://github.com/rmoriz/vagrant-registry/commit/9c4f2477b70084ef755ca20493b260af4b4ec717)** — burn down the BeautifulRust clippy warnings (2026-12-05)
