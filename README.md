@@ -16,6 +16,7 @@ The projects below are built that way: behavioral specs and tests first, agents 
 - **[cinc-mirror](https://github.com/rmoriz/cinc-mirror)** — mirrors Cinc packages to GHCR as OCI artifacts, verifying each package against its published hash
 - **[vagrant-registry](https://github.com/rmoriz/vagrant-registry)** — read-only Vagrant box registry; one handler serves catalog JSON both as a Cloudflare Worker and as a container
 - **[netbird-embed-rs](https://github.com/rmoriz/netbird-embed-rs)** — a WireGuard mesh node embedded into a Rust application through Go c-shared FFI
+- **[fts-xapian-rs](https://github.com/rmoriz/fts-xapian-rs)** — a Dovecot 2.4 FTS backend on Xapian, written in Rust
 
 ## Podcasting
 
