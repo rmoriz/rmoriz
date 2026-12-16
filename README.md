@@ -35,7 +35,7 @@ Projects outside GitHub.
 ## Recently shipped
 
 <!-- recent:start -->
-- **[microwave-development](https://github.com/rmoriz/microwave-development/releases/tag/v0.10.0)** — v0.10.0: Microwave Server 0.10.0 (2026-12-15)
+- **[microwave-development](https://github.com/rmoriz/microwave-development/releases/tag/v0.10.0)** — v0.10.0 (2026-12-15)
 - **[talkmaster](https://github.com/rmoriz/talkmaster/commit/bd018bc15e2f2e4b9089e688d35411d8f413fd5a)** — Release the duck quickly enough for a short outro tail (2026-12-14)
 - **[whois](https://github.com/rmoriz/whois/releases/tag/v0.3.1)** — v0.3.1 (2026-12-07)
 - **[microwave-development](https://github.com/rmoriz/microwave-development/releases/tag/v0.9.0)** — v0.9.0 (2026-12-06)
