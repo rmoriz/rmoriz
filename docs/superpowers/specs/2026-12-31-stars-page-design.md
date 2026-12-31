@@ -43,8 +43,9 @@ result is stored in `docs/stars/stars.json` so the page never calls an LLM.
 
 ### Data flow
 
-1. `scripts/stars_fetch.py` — fetch all starred repositories (REST API,
-   paginated, authenticated via `GITHUB_TOKEN`), normalize to compact records:
+1. `scripts/stars_fetch.py` — fetch `rmoriz`'s public starred repositories
+   via `/users/rmoriz/starred` (REST, paginated, `GITHUB_TOKEN` for rate
+   limit only, so private stars never reach the public page), normalize to compact records:
    `full_name`, `html_url`, `description`, `language`, `topics`, `stars`,
    `archived`, `starred_at`, `pushed_at`.
 2. `scripts/stars_classify.py` — two-step LLM pass over the compact catalog:

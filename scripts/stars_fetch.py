@@ -12,7 +12,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-API = "https://api.github.com/user/starred"
+API = "https://api.github.com/users/{user}/starred"
 ACCEPT = "application/vnd.github.star+json"
 AGENT = "rmoriz-stars-page"
 RETRIES = 3
@@ -36,18 +36,18 @@ def normalize(item: dict) -> dict:
 
 
 def fetch_page(
-    token: str, page: int, per_page: int = 100, opener=urllib.request.urlopen
+    token: str | None,
+    page: int,
+    per_page: int = 100,
+    opener=urllib.request.urlopen,
+    user: str = "rmoriz",
 ) -> tuple[list[dict], bool]:
-    """Fetch one page; return (items, has_next) using GitHub's Link header."""
-    url = f"{API}?per_page={per_page}&page={page}"
-    request = urllib.request.Request(
-        url,
-        headers={
-            "Accept": ACCEPT,
-            "Authorization": f"Bearer {token}",
-            "User-Agent": AGENT,
-        },
-    )
+    """Fetch one public starred page; return (items, has_next)."""
+    url = f"{API.format(user=user)}?per_page={per_page}&page={page}"
+    headers = {"Accept": ACCEPT, "User-Agent": AGENT}
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    request = urllib.request.Request(url, headers=headers)
     last_error: Exception | None = None
     for attempt in range(RETRIES):
         try:
@@ -69,12 +69,12 @@ def fetch_page(
     raise RuntimeError(f"fetching starred repositories failed: {last_error}")
 
 
-def fetch_all(token: str, fetch=fetch_page) -> list[dict]:
+def fetch_all(token: str | None, fetch=fetch_page, user: str = "rmoriz") -> list[dict]:
     """Walk all pages and return normalized records in API order."""
     records: list[dict] = []
     page = 1
     while True:
-        items, has_next = fetch(token, page, 100)
+        items, has_next = fetch(token, page, 100, user=user)
         records.extend(normalize(item) for item in items)
         if not has_next or not items:
             return records
@@ -84,13 +84,11 @@ def fetch_all(token: str, fetch=fetch_page) -> list[dict]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--user", default="rmoriz")
     args = parser.parse_args(argv)
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
-    if not token:
-        print("GITHUB_TOKEN or GH_TOKEN is required", file=sys.stderr)
-        return 1
     try:
-        records = fetch_all(token)
+        records = fetch_all(token, user=args.user)
     except RuntimeError as error:
         print(error, file=sys.stderr)
         return 1

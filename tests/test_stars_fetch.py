@@ -73,14 +73,15 @@ class FetchAllTest(unittest.TestCase):
         }
         calls = []
 
-        def fake_fetch(token, page, per_page):
-            calls.append((token, page, per_page))
+        def fake_fetch(token, page, per_page, user=None):
+            calls.append((token, page, per_page, user))
             return pages[page]
 
         records = stars_fetch.fetch_all("tok", fetch=fake_fetch)
         self.assertEqual([r["full_name"] for r in records], ["a/one", "a/two", "a/three"])
         self.assertEqual([c[1] for c in calls], [1, 2])
         self.assertEqual(calls[0][0], "tok")
+        self.assertEqual(calls[0][3], "rmoriz")
 
     def test_fetch_page_reads_link_header_and_auth(self):
         captured = {}
@@ -107,6 +108,7 @@ class FetchAllTest(unittest.TestCase):
         items, has_next = stars_fetch.fetch_page("secret", 1, 100, opener=fake_opener)
         self.assertTrue(has_next)
         self.assertEqual(items[0]["repo"]["full_name"], "a/b")
+        self.assertIn("/users/rmoriz/starred", captured["url"])
         self.assertIn("page=1", captured["url"])
         self.assertEqual(captured["auth"], "Bearer secret")
         self.assertIn("star+json", captured["accept"])
