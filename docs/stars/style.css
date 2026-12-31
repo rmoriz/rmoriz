@@ -361,6 +361,10 @@ main {
   color: var(--muted);
 }
 
+.meta-date {
+  font-variant-numeric: tabular-nums;
+}
+
 .lang {
   display: inline-flex;
   align-items: center;

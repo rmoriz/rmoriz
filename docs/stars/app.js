@@ -208,6 +208,12 @@ function renderCard(repo) {
   if (repo.archived) {
     meta.append(el("span", "badge", "Archived"));
   }
+  if (repo.starred_at) {
+    const starred = el("time", "meta-date", `starred ${formatDate(repo.starred_at)}`);
+    starred.dateTime = repo.starred_at;
+    starred.title = `Starred on ${repo.starred_at}`;
+    meta.append(starred);
+  }
   if (meta.childNodes.length) card.append(meta);
 
   if (repo.tags && repo.tags.length) {
