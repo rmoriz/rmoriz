@@ -214,6 +214,12 @@ function renderCard(repo) {
     starred.title = `Starred on ${repo.starred_at}`;
     meta.append(starred);
   }
+  if (repo.pushed_at) {
+    const pushed = el("time", "meta-date", `pushed ${formatDate(repo.pushed_at)}`);
+    pushed.dateTime = repo.pushed_at;
+    pushed.title = `Last push on ${repo.pushed_at}`;
+    meta.append(pushed);
+  }
   if (meta.childNodes.length) card.append(meta);
 
   if (repo.tags && repo.tags.length) {
