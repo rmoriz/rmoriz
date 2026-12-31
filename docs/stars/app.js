@@ -2,11 +2,16 @@
 
 const state = {
   data: null,
+  languageColors: new Map(),
   query: "",
   category: "all",
   tag: "",
   language: "",
   sort: "stars",
+};
+
+const LANGUAGE_ALIASES = {
+  viml: "vim script",
 };
 
 const els = {
@@ -43,6 +48,12 @@ function formatStars(value) {
 
 function formatDate(iso) {
   return typeof iso === "string" ? iso.slice(0, 10) : "";
+}
+
+function languageColor(language) {
+  if (!language) return "";
+  const key = language.toLowerCase();
+  return state.languageColors.get(LANGUAGE_ALIASES[key] || key) || "";
 }
 
 function categoryList() {
@@ -201,7 +212,11 @@ function renderCard(repo) {
   const meta = el("div", "repo-meta");
   if (repo.language) {
     const language = el("span", "lang");
-    language.append(el("span", "lang-dot"));
+    const dot = el("span", "lang-dot");
+    dot.setAttribute("aria-hidden", "true");
+    const color = languageColor(repo.language);
+    if (color) dot.style.backgroundColor = color;
+    language.append(dot);
     language.append(document.createTextNode(repo.language));
     meta.append(language);
   }
@@ -327,10 +342,23 @@ function setup() {
 
 async function init() {
   try {
-    const response = await fetch("./stars.json", { cache: "no-cache" });
+    const [response, colorResponse] = await Promise.all([
+      fetch("./stars.json", { cache: "no-cache" }),
+      fetch("./language-colors.json", { cache: "no-cache" }).catch(() => null),
+    ]);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     if (!data || !Array.isArray(data.repos)) throw new Error("unexpected stars.json shape");
+    if (colorResponse && colorResponse.ok) {
+      try {
+        const colors = await colorResponse.json();
+        state.languageColors = new Map(
+          Object.entries(colors).map(([name, color]) => [name.toLowerCase(), color])
+        );
+      } catch (_error) {
+        state.languageColors = new Map();
+      }
+    }
     state.data = data;
     setup();
   } catch (error) {

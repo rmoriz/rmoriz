@@ -372,10 +372,12 @@ main {
 }
 
 .lang-dot {
+  flex: none;
   width: 0.55rem;
   height: 0.55rem;
   border-radius: 50%;
-  background: var(--accent);
+  background: #8b949e;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
 }
 
 .badge {
