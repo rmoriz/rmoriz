@@ -66,7 +66,7 @@ result is stored in `docs/stars/stars.json` so the page never calls an LLM.
 ### LLM access
 
 OpenAI-compatible chat completions endpoint. Defaults to OpenRouter
-(`https://openrouter.ai/api/v1`) with model `openai/gpt-4.1-mini` and the
+(`https://openrouter.ai/api/v1`) with model `deepseek/deepseek-v4.1-flash-1214` and the
 `OPENROUTER_API_KEY` secret (workflow wires it to `STARS_LLM_API_KEY`).
 Overridable via `STARS_LLM_BASE_URL`, `STARS_LLM_MODEL` and
 `STARS_LLM_API_KEY`; other accepted key variables are `OPENROUTER_API_KEY`,
