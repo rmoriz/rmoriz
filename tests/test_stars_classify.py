@@ -177,11 +177,8 @@ class ClassifyTest(unittest.TestCase):
             content = messages[1]["content"]
             if "Categories:" not in content:
                 return taxonomy_json()
-            names = [
-                line[2:].split(" | ")[0]
-                for line in content.splitlines()
-                if line.startswith("- ")
-            ]
+            repo_lines = content.split("Repositories:\n", 1)[1].splitlines()
+            names = [line[2:].split(" | ")[0] for line in repo_lines if line.startswith("- ")]
             return assignments(names)
 
         result = sc.classify(records, call, batch_size=2, workers=3)
@@ -194,11 +191,8 @@ class ClassifyTest(unittest.TestCase):
             content = messages[1]["content"]
             if "Categories:" not in content:
                 return taxonomy_json()
-            names = [
-                line[2:].split(" | ")[0]
-                for line in content.splitlines()
-                if line.startswith("- ")
-            ]
+            repo_lines = content.split("Repositories:\n", 1)[1].splitlines()
+            names = [line[2:].split(" | ")[0] for line in repo_lines if line.startswith("- ")]
             if len(names) > 1 and "o/r3" in names:
                 names = [name for name in names if name != "o/r3"]
             return assignments(names)
