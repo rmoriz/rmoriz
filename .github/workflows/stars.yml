@@ -59,4 +59,5 @@ jobs:
           git add docs/stars/stars.json
           git diff --cached --quiet && exit 0
           git commit -m "chore: refresh starred repositories"
+          git pull --rebase -q origin main
           git push
