@@ -42,6 +42,10 @@ Projects outside GitHub.
 - **[whois](https://github.com/rmoriz/whois/releases/tag/v0.3.1)** — v0.3.1 (2026-12-07)
 <!-- recent:end -->
 
+## Starred repositories
+
+A categorized, searchable archive of repositories I star on GitHub → **[browse the stars](https://rmoriz.github.io/rmoriz/stars/)**
+
 ## Stack
 
 Rust · Ruby · Chef/Cinc · ACME/PKI · Postfix · Linux · DNS · self-hosted everything

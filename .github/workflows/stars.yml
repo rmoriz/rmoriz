@@ -1,0 +1,62 @@
+name: stars
+
+on:
+  schedule:
+    # Monthly full reclassification: learn a fresh taxonomy and re-sort everything.
+    - cron: "23 4 1 * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "full reclassification or render-only metadata refresh"
+        type: choice
+        default: full
+        options:
+          - full
+          - render-only
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stars
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run tests
+        run: python3 -m unittest discover -s tests
+
+      - name: Fetch starred repositories
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/stars_fetch.py --out "$RUNNER_TEMP/starred.json"
+
+      - name: Classify and render stars.json
+        env:
+          STARS_LLM_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          STARS_LLM_BASE_URL: ${{ vars.STARS_LLM_BASE_URL }}
+          STARS_LLM_MODEL: ${{ vars.STARS_LLM_MODEL }}
+        run: |
+          args=()
+          if [ "${{ inputs.mode }}" = "render-only" ]; then args+=(--render-only); fi
+          python3 scripts/stars_classify.py \
+            --input "$RUNNER_TEMP/starred.json" \
+            --output docs/stars/stars.json \
+            "${args[@]}"
+
+      - name: Commit when the data changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/stars/stars.json
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: refresh starred repositories"
+          git push

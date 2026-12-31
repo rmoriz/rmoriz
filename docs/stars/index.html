@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Starred repositories · rmoriz</title>
+  <meta name="description" content="A categorized, searchable archive of repositories starred by rmoriz on GitHub.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="eyebrow">rmoriz / GitHub stars</p>
+      <h1>Starred repositories</h1>
+      <p class="lede">A categorized, searchable archive of the repositories I star on GitHub, rebuilt monthly.</p>
+      <p class="stats" id="stats">Loading…</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="toolbar">
+      <label class="search">
+        <span class="visually-hidden">Search starred repositories</span>
+        <input id="search" type="search" placeholder="Search repositories, descriptions, topics, tags…" autocomplete="off">
+      </label>
+      <div class="selects">
+        <label>
+          <span>Language</span>
+          <select id="language"><option value="">All languages</option></select>
+        </label>
+        <label>
+          <span>Sort</span>
+          <select id="sort">
+            <option value="stars">Most stars</option>
+            <option value="name">Name</option>
+            <option value="starred">Recently starred</option>
+            <option value="pushed">Recently pushed</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <nav id="categories" class="chips" aria-label="Categories"></nav>
+
+    <div id="tagbar" class="tagbar" hidden>
+      <span class="tagbar-label">Tags</span>
+      <div id="tags" class="chips chips-small"></div>
+    </div>
+
+    <p class="summary" aria-live="polite"><span id="summary-text"></span> <button id="clear" class="clear" type="button" hidden>Clear filters</button></p>
+    <div id="results"></div>
+    <p id="error" class="error" role="alert" hidden></p>
+    <noscript>
+      <p class="error">This page needs JavaScript to filter and sort the repository list.</p>
+    </noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><a href="https://github.com/rmoriz">github.com/rmoriz</a> · <a href="https://github.com/rmoriz?tab=stars">stars on GitHub</a></p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

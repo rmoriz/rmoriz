@@ -14,7 +14,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-DEFAULT_BASE_URL = "https://models.github.ai/inference"
+DEFAULT_BASE_URL = "https://openrouter.ai/api/v1"
 DEFAULT_MODEL = "openai/gpt-4.1-mini"
 SAMPLE_SIZE = 500
 BATCH_SIZE = 80
@@ -173,9 +173,16 @@ def call_llm(messages: list[dict], env=None, opener=urllib.request.urlopen) -> s
     env = os.environ if env is None else env
     base = (env.get("STARS_LLM_BASE_URL") or DEFAULT_BASE_URL).rstrip("/")
     model = env.get("STARS_LLM_MODEL") or DEFAULT_MODEL
-    key = env.get("STARS_LLM_API_KEY") or env.get("OPENAI_API_KEY") or env.get("GITHUB_TOKEN")
+    key = (
+        env.get("STARS_LLM_API_KEY")
+        or env.get("OPENROUTER_API_KEY")
+        or env.get("OPENAI_API_KEY")
+        or env.get("GITHUB_TOKEN")
+    )
     if not key:
-        raise RuntimeError("no LLM API key: set STARS_LLM_API_KEY, OPENAI_API_KEY or GITHUB_TOKEN")
+        raise RuntimeError(
+            "no LLM API key: set STARS_LLM_API_KEY, OPENROUTER_API_KEY, OPENAI_API_KEY or GITHUB_TOKEN"
+        )
     payload = json.dumps(
         {
             "model": model,
