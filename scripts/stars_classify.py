@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import json
 import os
 import re
@@ -17,7 +18,7 @@ from pathlib import Path
 DEFAULT_BASE_URL = "https://openrouter.ai/api/v1"
 DEFAULT_MODEL = "openai/gpt-4.1-mini"
 SAMPLE_SIZE = 500
-BATCH_SIZE = 80
+BATCH_SIZE = 40
 MAX_CATEGORIES = 24
 MAX_TAGS = 4
 RETRIES = 3
@@ -188,6 +189,7 @@ def call_llm(messages: list[dict], env=None, opener=urllib.request.urlopen) -> s
             "model": model,
             "messages": messages,
             "temperature": 0,
+            "max_tokens": 4096,
             "response_format": {"type": "json_object"},
         }
     ).encode()
@@ -236,11 +238,32 @@ def _validated_call(call, messages: list[dict], validator):
     raise ValueError(f"model answer failed validation after retry: {last_error}")
 
 
+def _assign_batch(call, taxonomy: list[dict], slugs: set[str], batch: list[dict]) -> dict[str, dict]:
+    """Classify one batch, splitting it when the model keeps omitting entries."""
+    names = [record["full_name"] for record in batch]
+    try:
+        return _validated_call(
+            call,
+            build_assignment_messages(taxonomy, batch),
+            lambda obj: validate_assignments(obj, names, slugs),
+        )
+    except Exception as error:  # noqa: BLE001 - retry once as a smaller batch
+        if len(batch) <= 1:
+            raise
+        middle = len(batch) // 2
+        left = _assign_batch(call, taxonomy, slugs, batch[:middle])
+        right = _assign_batch(call, taxonomy, slugs, batch[middle:])
+        if not left or not right:
+            raise error
+        return {**left, **right}
+
+
 def classify(
     records: list[dict],
     call,
     previous_taxonomy: list[dict] | None = None,
     batch_size: int = BATCH_SIZE,
+    workers: int = 1,
 ) -> dict:
     taxonomy = _validated_call(
         call,
@@ -248,16 +271,15 @@ def classify(
         validate_taxonomy,
     )
     slugs = {category["slug"] for category in taxonomy}
-    repos: list[dict] = []
     size = max(1, batch_size)
-    for start in range(0, len(records), size):
-        batch = records[start : start + size]
-        names = [record["full_name"] for record in batch]
-        assigned = _validated_call(
-            call,
-            build_assignment_messages(taxonomy, batch),
-            lambda obj, names=names: validate_assignments(obj, names, slugs),
-        )
+    batches = [records[start : start + size] for start in range(0, len(records), size)]
+    if workers > 1 and len(batches) > 1:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=min(workers, len(batches))) as pool:
+            results = list(pool.map(lambda batch: _assign_batch(call, taxonomy, slugs, batch), batches))
+    else:
+        results = [_assign_batch(call, taxonomy, slugs, batch) for batch in batches]
+    repos: list[dict] = []
+    for batch, assigned in zip(batches, results):
         for record in batch:
             repos.append({**record, **assigned[record["full_name"]]})
     return {"taxonomy": taxonomy, "repos": repos}
@@ -319,6 +341,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--render-only", action="store_true")
     parser.add_argument("--batch-size", type=int, default=BATCH_SIZE)
+    parser.add_argument("--workers", type=int, default=4)
     args = parser.parse_args(argv)
 
     records = json.loads(args.input.read_text())
@@ -334,7 +357,9 @@ def main(argv: list[str] | None = None) -> int:
             data = render_only(records, previous, now)
         else:
             previous_taxonomy = previous.get("taxonomy") if previous else None
-            classification = classify(records, call_llm, previous_taxonomy, args.batch_size)
+            classification = classify(
+                records, call_llm, previous_taxonomy, args.batch_size, args.workers
+            )
             data = assemble(records, classification, now)
     except Exception as error:  # noqa: BLE001 - keep previous output on any failure
         print(f"classification failed, keeping previous output: {error}", file=sys.stderr)

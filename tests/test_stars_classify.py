@@ -166,9 +166,46 @@ class ClassifyTest(unittest.TestCase):
 
     def test_aborts_after_second_bad_batch(self):
         records = [rec("o/r1")]
-        fake = FakeCall([taxonomy_json(), "broken", "still broken"])
+        fake = FakeCall([taxonomy_json(), "broken", "still broken", "broken"])
         with self.assertRaises(ValueError):
             sc.classify(records, fake, batch_size=2)
+
+    def test_parallel_workers_keep_all_records_and_order(self):
+        records = [rec(f"o/r{i}") for i in range(6)]
+
+        def call(messages):
+            content = messages[1]["content"]
+            if "Categories:" not in content:
+                return taxonomy_json()
+            names = [
+                line[2:].split(" | ")[0]
+                for line in content.splitlines()
+                if line.startswith("- ")
+            ]
+            return assignments(names)
+
+        result = sc.classify(records, call, batch_size=2, workers=3)
+        self.assertEqual([r["full_name"] for r in result["repos"]], [r["full_name"] for r in records])
+
+    def test_splits_batch_when_model_keeps_omitting_repo(self):
+        records = [rec(f"o/r{i}") for i in range(4)]
+
+        def call(messages):
+            content = messages[1]["content"]
+            if "Categories:" not in content:
+                return taxonomy_json()
+            names = [
+                line[2:].split(" | ")[0]
+                for line in content.splitlines()
+                if line.startswith("- ")
+            ]
+            if len(names) > 1 and "o/r3" in names:
+                names = [name for name in names if name != "o/r3"]
+            return assignments(names)
+
+        result = sc.classify(records, call, batch_size=4)
+        self.assertEqual(len(result["repos"]), 4)
+        self.assertEqual({r["full_name"] for r in result["repos"]}, {r["full_name"] for r in records})
 
 
 class AssembleTest(unittest.TestCase):
