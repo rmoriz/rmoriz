@@ -10,7 +10,6 @@ The projects below are built that way: behavioral specs and tests first, agents 
 
 - **[whois](https://github.com/rmoriz/whois)** — a behaviour-compatible Rust port of the Debian whois client, byte-identical output plus an RDAP mode
 - **[git-time](https://github.com/rmoriz/git-time)** — git with verifiable RFC 3161 timestamps
-- **[bird-mcp](https://github.com/rmoriz/bird-mcp)** — an MCP server for the BIRD routing daemon, via local birdc or SSH
 - **[dns-persist-01-example-rust](https://github.com/rmoriz/dns-persist-01-example-rust)** — ACME dns-persist-01 challenge where the validation record derives from account, domain and CA instead of a per-order token
 - **[microwave-development](https://github.com/rmoriz/microwave-development)** — a Chef Infra server implementation in Rust
 - **[cinc-mirror](https://github.com/rmoriz/cinc-mirror)** — mirrors Cinc packages to GHCR as OCI artifacts, verifying each package against its published hash

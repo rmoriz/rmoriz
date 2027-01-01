@@ -16,7 +16,6 @@ REPOS = (
     "git-time",
     "microwave-development",
     "vagrant-registry",
-    "bird-mcp",
     "talkmaster",
 )
 FEED = "https://github.com/rmoriz/{repo}/releases.atom"
